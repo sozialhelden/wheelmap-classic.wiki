@@ -1,4 +1,4 @@
-## Generate Sprite
+
 
 ### 1. Directories:
 
