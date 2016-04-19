@@ -1,8 +1,10 @@
 ## How to generate a sprite for icons
 
+Every time you call a website, your device (client) sends dozens or hundreds of http-requests to a server before loading a page. Because the servers are limited to handle a number of http-requests at the same time, it may slows down the page load. To reduce the page load we deliver the map-icons through a sprite.
+
 ### 1. Directories:
 
-**To reduce the page load we deliver the map-icons through a sprite. The single icons are located in this directory:**
+**The single icons are located in this directory:**
 ```
 public/icons/
 ```
@@ -16,10 +18,10 @@ script/png2sprite.sh
 public/icons/icon-sprite.png
 ```
 
-**It will publish the sprite on this path on the server:**
-  ```
-  /icons/icon-sprite.png (e.g. http://www.wheelmap.org/icons/icon-sprite.png)
-  ```
+**It will publish the sprite on this path:**
+```
+/icons/icon-sprite.png (e.g. http://www.wheelmap.org/icons/icon-sprite.png)
+```
 
 ### 2. How to:
 
@@ -28,7 +30,7 @@ public/icons/icon-sprite.png
 $ script/png2sprite.sh public/icons-tmp | sort
 ```
 
-Note: The folder `icons-tmp`is just an example and will be automatically removed by the script after the new sprite has been generated.
+Note: The folder `icons-tmp`is just an example (you can name it as you want)and will be removed automatically by the script after each newly generated sprite.
 
 **To check, sort and count the output of your script, please run (without all files that have '@2x.png' in the file name):**
 ```
