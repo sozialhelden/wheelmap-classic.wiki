@@ -1,8 +1,8 @@
-
+## How to generate a sprite for icons
 
 ### 1. Directories:
 
-**To reduce page load we deliver the map-icons through a sprite. The single icons are located in this directory:**
+**To reduce the page load we deliver the map-icons through a sprite. The single icons are located in this directory:**
 ```
 public/icons/
 ```
