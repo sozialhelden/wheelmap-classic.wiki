@@ -39,21 +39,21 @@ $ bundle exec rspec spec
 
 **If you are in the root directory and want to run the test for only single files, do:**
 ```
-$ bundle exec rspec spec/foldername/nameofile.rb
+$ bundle exec rspec spec/foldername/filename.rb
 ```
 
 **If you are in the root directory and want to run the test in a single file at line 34, do:**
 ```
-$ bundle exec rspec spec/foldername/nameofile.rb:34
+$ bundle exec rspec spec/foldername/filename.rb:34
 ```
 **If you are in the same directory where the file is located, then just run:**
 ```
-$ bundle exec rspec nameofile.rb
+$ bundle exec rspec filename.rb
 ```
 
 ## Pry
 
-**If you want to debug and find out why something doesn't work, add following code snippets:**
+**If you want to debug to find out why something doesn't work, add following code snippets:**
 
 ```
 require 'pry' (at the top of each file)
@@ -61,9 +61,10 @@ require 'pry' (at the top of each file)
 ```
 binding.pry (at the place where you need to inspect the file)
 ```
-**Then run the file again with:**
+**Then run the file again if you are in the root directory:**
+
 ```
-$ bundle exec rspec spec/nameoffile.rb
+$ bundle exec rspec spec/foldername/filename.rb
 ```
 
 As soon as Rspec hits the line where `binding.pry` is executed, it will set a break point. At this line you can start to work on the console with `pry` and test the line interactively. 
