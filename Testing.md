@@ -39,12 +39,12 @@ $ bundle exec rspec spec
 
 **If you want to run the test for only single files, do:**
 ```
-$ bundle exec rspec nameofile.rb
+$ bundle exec rspec spec/foldername/nameofile.rb
 ```
 
 **If you want to run the test in a single file at line 34, do:**
 ```
-$ bundle exec rspec nameofile.rb:34
+$ bundle exec rspec spec/foldername/nameofile.rb:34
 ```
 
 ## Pry
