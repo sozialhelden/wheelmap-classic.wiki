@@ -37,14 +37,18 @@ $ bundle exec rake spec
 $ bundle exec rspec spec
 ```
 
-**If you want to run the test for only single files, do:**
+**If you are in the root directory and want to run the test for only single files, do:**
 ```
 $ bundle exec rspec spec/foldername/nameofile.rb
 ```
 
-**If you want to run the test in a single file at line 34, do:**
+**If you are in the root directory and want to run the test in a single file at line 34, do:**
 ```
 $ bundle exec rspec spec/foldername/nameofile.rb:34
+```
+**If you are in the same directory where the file is located, then just run:**
+```
+$ bundle exec rspec nameofile.rb
 ```
 
 ## Pry
