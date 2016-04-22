@@ -59,7 +59,7 @@ $ bundle exec rspec nameofile.rb
 require 'pry' (at the top of each file)
 ```
 ```
-binding.pry (at the place where you need to inspect the 
+binding.pry (at the place where you need to inspect the file)
 ```
 **Then run the file again with:**
 ```
