@@ -1,4 +1,4 @@
-We use [Rspec](https://github.com/rspec/rspec), [Capybara](https://github.com/jnicklas/capybara) and [FactoryGirl](https://github.com/thoughtbot/factory_girl) for our testing. If you are new to Test Driven Development (TDD), welcome & thank you! Here are some helpful infos.
+We use [Rspec](https://github.com/rspec/rspec), [Capybara](https://github.com/jnicklas/capybara), [FactoryGirl](https://github.com/thoughtbot/factory_girl) & [Poltergeist](https://github.com/teampoltergeist/poltergeist) for testing and [Pry](https://github.com/pry/pry) for debugging. If you are new to Test Driven Development (TDD), welcome & thank you! Here are some helpful infos.
 
 # 1. Directories:
 
