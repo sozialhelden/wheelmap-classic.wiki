@@ -3,7 +3,7 @@
 Here you will find additional documentation to our [README.md](https://github.com/sozialhelden/wheelmap/blob/master/README.md)-file. 
 
 ## Index (A-Z)
-- [Icon-Sprite](https://github.com/sozialhelden/wheelmap/wiki/Icon-Sprite)
+- [Add new Node Type Icons](https://github.com/sozialhelden/wheelmap/wiki/Icon-Sprite)
 - [Regions](https://github.com/sozialhelden/wheelmap/wiki/Regions)
 - [Testing](https://github.com/sozialhelden/wheelmap/wiki/Testing)
 - [WP Backup](https://github.com/sozialhelden/wheelmap/wiki/Backup-Strategie-WordPress-Installationen)
