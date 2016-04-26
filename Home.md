@@ -4,6 +4,6 @@ Here you will find additional documentation to our [README.md](https://github.co
 
 ## Index (A-Z)
 - [Add new Node Type Icons](https://github.com/sozialhelden/wheelmap/wiki/Add-new-Node-Type-Icons)
-- [Regions](https://github.com/sozialhelden/wheelmap/wiki/Regions)
+- [Import new Regions](https://github.com/sozialhelden/wheelmap/wiki/Import-new-Regions)
 - [Testing](https://github.com/sozialhelden/wheelmap/wiki/Testing)
 - [WP Backup](https://github.com/sozialhelden/wheelmap/wiki/Backup-Strategie-WordPress-Installationen)
