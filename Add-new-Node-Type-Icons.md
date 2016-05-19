@@ -21,3 +21,10 @@ To combine all icons into a new zip file, use the following rake task:
 ``` bash
 $ rake assets:create_zip 
 ```
+
+## Precompile assets
+
+During the deployment the gem `capistrano` will precompile the assets automatically. However, in case you need to precompile them separately, run following command (don't forget to set the proper environment):
+```
+$ RAILS_ENV=development bundle exec rake assets:precompile
+```
