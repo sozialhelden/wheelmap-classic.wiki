@@ -24,7 +24,8 @@ $ rake assets:create_zip
 
 ## Precompile assets
 
-During the deployment the gem `capistrano` will precompile the assets automatically. However, in case you need to precompile them separately, run following command (don't forget to set the proper environment):
+During the deployment the gem `capistrano` will precompile the assets automatically through a script. However, in case you need to precompile assets manually, run following command (don't forget to set the proper environment & group, if it's not development):
 ```
-$ RAILS_ENV=development bundle exec rake assets:precompile
+$ bundle exec rake assets:precompile
+$ RAILS_ENV=production RAILS_GROUPS=assets bundle exec rake assets:precompile
 ```
