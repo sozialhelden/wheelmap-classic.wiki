@@ -29,7 +29,7 @@ During the deployment the gem `capistrano` will precompile the assets automatica
 $ bundle exec rake assets:precompile
 ```
 
-**Important: If you want to precompile in another environment than development, set the environment _and_ group so the appropriate gems of the group will be loaded:**
+**Important: If you want to precompile manually in another environment than development (default), set the proper environment:**
 ```
-$ RAILS_ENV=production RAILS_GROUPS=assets bundle exec rake assets:precompile
+$ RAILS_ENV=production bundle exec rake assets:precompile
 ```
