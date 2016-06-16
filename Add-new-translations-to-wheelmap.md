@@ -3,6 +3,7 @@ We use the [transifex](https://www.transifex.com/) client to get the latest tran
 **Learn how to get started with the transifex client:**
 
 http://docs.transifex.com/api/
+http://docs.transifex.com/client/
 
 **To get the latest translation files, run:**
 ```
