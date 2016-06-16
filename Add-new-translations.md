@@ -9,7 +9,7 @@ We use the [transifex](https://www.transifex.com/) client to get the latest tran
 ```
 $ tx pull 
 
-# no need to worry about where the files should be put, it will be done automatically
+# don't worry about where to put the files, it will be done automatically
 ```
 
 **Check for all rake tasks with:**
