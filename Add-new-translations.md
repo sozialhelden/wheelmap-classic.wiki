@@ -5,6 +5,9 @@ We use the [transifex](https://www.transifex.com/) client to get the latest tran
 - http://docs.transifex.com/api/
 - http://docs.transifex.com/client/
 
+Before you pull the translation files from transifex, please check and config the file `.transifexrc` that should be located in your home folder. Learn more [here](http://docs.transifex.com/client/config/).
+
+
 **To get the latest translation files, run:**
 ```
 $ tx pull 
