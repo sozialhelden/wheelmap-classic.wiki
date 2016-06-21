@@ -1,4 +1,4 @@
-We use the [transifex](https://www.transifex.com/) client to get the latest translations. `Resources` are the files that are uploaded on transifex and need to be translated into other languages, at the moment they are: `wheelmap.yml`, `relaunch.yml` , `categories.yml` , `ember.yml` and `authentication.yml`. English is the source language on which currently 21 available locales rely on, they can be found in [locales](https://github.com/sozialhelden/wheelmap/tree/master/config/locales).
+We use the [transifex](https://www.transifex.com/) client to get the latest translations. `Resources` are the files that are uploaded on transifex and need to be translated into other languages, at the moment they are: `wheelmap.yml`, `relaunch.yml` , `categories.yml` , `ember.yml` and `authentication.yml`. Wheelmap is available in 22 languages, english is the source language on which 21 other available locales rely on for translations, they can be found in [locales](https://github.com/sozialhelden/wheelmap/tree/master/config/locales).
 
 ### First install pip:
 
