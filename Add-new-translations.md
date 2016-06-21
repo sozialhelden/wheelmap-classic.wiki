@@ -31,12 +31,26 @@ $ cd transifex-client
 $ python setup.py install
 ```
 
+### Config .transifexrc:
+
+Please check and config the file `.transifexrc` that should be located in your home folder. Learn more about it [here](http://docs.transifex.com/client/config/).
+
+Example config:
+```
+[https://www.transifex.com]
+username = user
+token =
+password = p@ssw0rd
+hostname = https://www.transifex.com
+```
+
 ### Change into the wheelmap project:
 ```
 $ cd wheelmap
 ```
 
-Now you are ready to pull the latest translation files from transifex, but before you pull the translation files into the project, please check and config the file `.transifexrc` that should be located in your home folder. Learn more about it [here](http://docs.transifex.com/client/config/).
+Now you are ready to pull the latest translation files from transifex.
+
 
 ### To get the latest translation files, run:
 ```
