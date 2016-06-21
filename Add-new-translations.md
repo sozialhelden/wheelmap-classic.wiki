@@ -1,6 +1,6 @@
-We use the [transifex](https://www.transifex.com/) client to get the latest translations. `Resources` are the files that are uploaded on transifex and need to be translated into other languages. Currently english is the source language, means all 21 languages of currently 22 available languages in our wheelmap app rely on `:en` files.
+We use the [transifex](https://www.transifex.com/) client to get the latest translations. `Resources` are the files that are uploaded on transifex and need to be translated into other languages, at the moment they are: `wheelmap.yml`, `relaunch.yml` , `categories.yml` , `ember.yml` and `authentication.yml`. English is the source language on which currently 21 available locales rely on, they can be found in [locales](https://github.com/sozialhelden/wheelmap/tree/master/config/locales).
 
-**1. First install pip:**
+### First install pip:
 
 via easy_install:
 ```
@@ -18,7 +18,7 @@ sudo apt-get update
 sudo apt-get install -y python-pip
 python get-pip.py
 ```
-**2. Then install the transifex client:**
+### Then install the transifex client:
 
 via pip:
 ```
@@ -31,14 +31,14 @@ $ cd transifex-client
 $ python setup.py install
 ```
 
-**3. Change into the wheelmap project:**
+### Change into the wheelmap project:
 ```
 $ cd wheelmap
 ```
 
 Now you are ready to pull the latest translation files from transifex, but before you pull the translation files into the project, please check and config the file `.transifexrc` that should be located in your home folder. Learn more about it [here](http://docs.transifex.com/client/config/).
 
-**4. To get the latest translation files, run:**
+### To get the latest translation files, run:
 ```
 $ tx pull 
 
@@ -51,19 +51,19 @@ $ tx pull -f
 # use force pull when transifex skips to pull specific files 
 ```
 
-**5. Check the status of the transifex resources files:**
+### Check the status of the transifex resources files:
 ```
 $ tx status
 ```
 
-**6. Then run:**
+### Then run:
 ```
 $ bundle exec rake i18n:js:export 
 
 # generates and exports translations to JS file(s) - no further precompiling needed
 ```
 
-**6. Check for all rake tasks with:**
+### Check for all rake tasks with:
 ```
 $ bundle exec rake -T
 ```
