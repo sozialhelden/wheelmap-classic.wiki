@@ -62,12 +62,7 @@ or:
 
 $ tx pull -f
 
-# use force pull when transifex skips to pull specific files 
-```
-
-### Check the status of the transifex resources files:
-```
-$ tx status
+# use force pull when transifex skips to pull specific files that you need though
 ```
 
 ### Then run:
@@ -77,18 +72,25 @@ $ bundle exec rake i18n:js:export
 # generates and exports translations to JS file(s) - no further precompiling needed
 ```
 
+**Important:**
+
+Don't use `bundle exec rake generate:i18n_js` anymore as this is legacy code that has to be removed in the future.
+
+That's it! Nothing more to do here. 
+
+---
+
+### Check the status of the transifex resources files:
+```
+$ tx status
+```
+
 ### Check for all rake tasks with:
 ```
 $ bundle exec rake -T
 ```
 
-That's it!
-
-**Important:**
-
-Don't use `rake generate:i18n_js` anymore as this is legacy code that has to be removed in the future.
-
-**For further documentation, learn how to get started here:**
+### For further documentation, learn how to get started here:
 
 - http://docs.transifex.com/api/
 - http://docs.transifex.com/client/
