@@ -5,7 +5,7 @@ To let users upload images on wheelmap.org we use the mounter from `Carrierwave`
 - jpeg
 - gif
 - png
-- ''
+- ' ' => e.g. `photo` instead of `photo.jpg`)
 
 ## All uploaded images will be automatically:
 
