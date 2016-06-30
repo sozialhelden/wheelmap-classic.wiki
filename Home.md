@@ -7,5 +7,6 @@ Here you will find additional documentation to our [README.md](https://github.co
 - [Add new translations](https://github.com/sozialhelden/wheelmap/wiki/Add-new-translations)
 - [Import new Regions](https://github.com/sozialhelden/wheelmap/wiki/Import-new-Regions)
 - [Testing](https://github.com/sozialhelden/wheelmap/wiki/Testing)
+- [Upload Images](https://github.com/sozialhelden/wheelmap/wiki/Upload-Images)
 - [WP Backup](https://github.com/sozialhelden/wheelmap/wiki/Backup-Strategie-WordPress-Installationen)
 
