@@ -1,4 +1,4 @@
-Additionally to the `README.md` we have listed here a few more infos about how to install **rbenv**, **rvm** and **ruby** in different environments, at the moment they are: `MacOS`and `Ubuntu 12.04`.
+Additionally to the `README.md` we have listed here a few more infos about how to install **rbenv**, **rvm** and **ruby** in different environments, at the moment they are: `MacOS`and `Ubuntu`.
 
 ## Index
 
@@ -13,7 +13,6 @@ MacOS
 
 ```
 $ brew install rbenv ruby-build
-$ rbenv install 2.2.2
 $ echo 'export PATH="/usr/local/bin:$PATH"' >> ~/.bash_profile
 $ echo 'eval "$(rbenv init -)"' >> ~/.bash_profile
 ```
@@ -21,7 +20,7 @@ $ echo 'eval "$(rbenv init -)"' >> ~/.bash_profile
 Ubuntu 
 
 ```
-$ cd ~
+$ cd ~ # change into your home directory
 $ git clone git://github.com/sstephenson/rbenv.git .rbenv
 $ echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bash_profile
 $ echo 'eval "$(rbenv init -)"' >> ~/.bash_profile
@@ -30,6 +29,7 @@ $ git clone git://github.com/sstephenson/ruby-build.git ~/.rbenv/plugins/ruby-bu
 $ echo 'export PATH="$HOME/.rbenv/plugins/ruby-build/bin:$PATH"' >> ~/.bash_profile
 $ source ~/.bash_profile
 ```
+**Zsh** note: Modify your `~/.zshrc` file instead of `~/.bash_profile`, if you use `zsh` instead of `bash`.
 
 Learn more about **rbenv** [here](https://github.com/rbenv/rbenv).
 
@@ -51,12 +51,21 @@ MacOS / Ubuntu
 
 via rbenv:
 ```
-$ rbenv global 2.2.2
+$ rbenv install 2.2.2 # install ruby 2.2.2
+$ cd wheelmap # change into your project directory
+$ rbenv local 2.2.2 # use ruby 2.2.2 in your project
 $ rbenv rehash
+
+List all ruby versions:
+$ rbenv versions
 ```
 
 via rvm:
 ```
 $ rvm install 2.2.2
+$ cd wheelmap # change into your project directory
 $ rvm use 2.2.2 
+
+List all ruby versions:
+$ rvm list
 ```
