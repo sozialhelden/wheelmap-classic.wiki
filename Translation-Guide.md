@@ -9,7 +9,12 @@ It is also a guide for all Sozialhelden on how to get translations done.
 1. Product manager describes a new feature or change as github issue. 
   - S/he amends all required text to this issue.
   - All text needs to be reviewed by a native speaker beforehand.
-  - The texts are attached as yml files
+  - The texts are attached as yml files, latest resource files to edit can be downloaded from here:
+    - https://github.com/sozialhelden/wheelmap/blob/master/config/locales/en/authentication.yml
+    - https://github.com/sozialhelden/wheelmap/blob/master/config/locales/en/categories.yml
+    - https://github.com/sozialhelden/wheelmap/blob/master/config/locales/en/ember.yml
+    - https://github.com/sozialhelden/wheelmap/blob/master/config/locales/en/relaunch.yml
+    - https://github.com/sozialhelden/wheelmap/blob/master/config/locales/en/wheelmap.yml
   - The texts are added to Transifex by the product manager
 2. The developers review the translations and confirm they are okay
 3. The product manager ensures the translations are done and comments on the issue as soon as this happened
