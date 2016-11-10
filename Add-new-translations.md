@@ -52,7 +52,9 @@ $ cd wheelmap
 Now you are ready to pull the latest translation files from transifex.
 
 
-### To get the latest translation files, run:
+### Pulling files
+
+#### To get all latest translation files, run:
 ```
 $ tx pull 
 
@@ -63,6 +65,23 @@ or:
 $ tx pull -f
 
 # use force pull when transifex skips to pull specific files that you need though
+```
+
+#### Pull new language files with debug messages enabled
+```
+$ tx -d pull -a
+```
+
+#### Pull specific resources:
+```
+$ tx pull -r transifex.core
+$ tx pull -r 'transifex.co*'
+```
+
+#### Pull specific resources
+```
+$ tx pull -r transifex.core
+$ tx pull -r 'transifex.co*'
 ```
 
 ### Then run:
@@ -94,3 +113,4 @@ $ bundle exec rake -T
 
 - http://docs.transifex.com/api/
 - http://docs.transifex.com/client/
+- http://docs.transifex.com/client/pull/
