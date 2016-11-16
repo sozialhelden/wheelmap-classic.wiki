@@ -9,18 +9,19 @@ It is also a guide for all Sozialhelden on how to get translations done.
 1. Product manager describes a new feature or change as github issue. 
   - S/he amends all required text to this issue.
   - All text needs to be reviewed by a native speaker beforehand.
-  - The texts are attached as yml files, 
-    the latest resource files that are merged and used in the wheelmap project are located here:
-    - https://github.com/sozialhelden/wheelmap/blob/master/config/locales/en/authentication.yml
-    - https://github.com/sozialhelden/wheelmap/blob/master/config/locales/en/categories.yml
-    - https://github.com/sozialhelden/wheelmap/blob/master/config/locales/en/ember.yml
-    - https://github.com/sozialhelden/wheelmap/blob/master/config/locales/en/relaunch.yml
-    - https://github.com/sozialhelden/wheelmap/blob/master/config/locales/en/wheelmap.yml
-  - The developers review the translations and confirm they are okay
-2. The texts are added to Transifex by the product manager
+  - The texts are attached as yml files (EN)
+    - The latest resource files (EN) that are merged and used in the wheelmap project are located here:
+      - https://github.com/sozialhelden/wheelmap/blob/master/config/locales/en/authentication.yml
+      - https://github.com/sozialhelden/wheelmap/blob/master/config/locales/en/categories.yml
+      - https://github.com/sozialhelden/wheelmap/blob/master/config/locales/en/ember.yml
+      - https://github.com/sozialhelden/wheelmap/blob/master/config/locales/en/relaunch.yml
+      - https://github.com/sozialhelden/wheelmap/blob/master/config/locales/en/wheelmap.yml
+  - Product manager edits the resource files (EN) directly in the editor (e.g. via www.atom.io or www.sublimetext.com) and either sends them to the developers or uploads them to a Github issue
+  - The developers review the updated keys and translations of the resource files (EN) and confirm they are technically okay
+2. The updated resource files are to be uploaded to Transifex by the product manager
 3. The product manager ensures the translations are done and comments on the issue as soon as this happened
-2. Meanwhile the developer creates the new feature with the given new strings (pulled from transifex).
-  - In case new strings come up, this is discussed in the comments section of the issue directly. The product manager will get the confirmed translations, add them to Transifex and add them to the issue as well.
+4. After the notification that the translations are done the developer creates the new feature with the given new strings (pulled from transifex).
+  - In case new strings come up, this is discussed in the comments section of the issue directly. 
 5. The developer deploys the version on staging for final review
 6. PM gives ok
 7. developer deploys live.
