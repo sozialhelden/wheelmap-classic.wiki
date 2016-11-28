@@ -29,7 +29,7 @@ It is also a guide for all Sozialhelden on how to get translations done.
 ## Step by Step Guide mobile Apps
 1. Product Manager describes new feature for developer
   - with new text in English (verified by native speaker)
-  - with app update description in English (and German)
+  - with app update description in English (and German) (for Android: https://support.google.com/googleplay/android-developer/answer/189724 )
 1. Mobile Developer creates a new feature which requires new strings
 2. Developer (Raphael) emails new strings in source language (English) to silke and CC Jonas + Svenja
 3. Silke reviews source language strings and emails reviewed/corrected file to Svenja and Jonas
