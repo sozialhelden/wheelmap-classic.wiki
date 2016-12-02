@@ -15,6 +15,7 @@ Here you will find additional documentation to our [README.md](https://github.co
 ### Images & Icons
 
 - [Add new Node Type Icons](https://github.com/sozialhelden/wheelmap/wiki/Add-new-Node-Type-Icons)
+- [Introduce new node types](https://github.com/sozialhelden/wheelmap/wiki/Introduce-new-node-types)
 - [Upload Images](https://github.com/sozialhelden/wheelmap/wiki/Upload-Images)
 
 ### Regions
