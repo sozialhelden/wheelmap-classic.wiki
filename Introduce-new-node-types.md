@@ -33,7 +33,7 @@ Find more infos [here](https://github.com/sozialhelden/wheelmap/wiki/Add-new-Nod
 - Add the new keys & values to the resource file `categories.yml`(EN) # this file is needed to start the transifex translation process
 - Add the new keys and values to `fixtures/node_types.yml` for tests
 
-**Note:** Please consider to translate the german files beforehand, if possible and if there aren't many words to translate in german, this way you could prevent displaying messages that are shown to the user similar to:
+**Note:** Please consider to translate the german files before hand, if possible and if there aren't many words to translate in german, this way you could prevent displaying messages that are shown to the user similar to:
 
 ```
 translation missing: de.community_support_form.new.form.submit_button
@@ -65,12 +65,12 @@ NodeType.create([
   {category: public_transfer, identifier: :parking,         osm_key: 'amenity',   osm_value: 'parking',        icon: 'parking.png'}
 ])
 ```
-####  Example to check if new node types have been created and order:
+####  Example to check via sql queries in the database if the new node types have been created, limit and order them:
 `SELECT osm_id, created_at FROM pois WHERE node_type_id IN (SELECT id FROM node_types WHERE DATE(created_at) = '2016-11-29') ORDER BY created_at DESC LIMIT 100;`
 
 ## 8. Manual import of edits from osm to wheelmap database
 
-Currently the planet import reader (worker) syncs only the latest changes that have been made on osm **after** the new node types have been introduced to wheelmap (maybe also a few changes before the introduction). This means you have to import the osm node edits manually to the wheelmap database.
+Currently the planet importer (worker) syncs only the latest changes that have been made on osm **after** the new node types have been introduced to wheelmap (maybe also a few changes before the introduction). This means you have to import the osm node edits manually to the wheelmap database.
 
 ### Following are the steps to consider:
 
