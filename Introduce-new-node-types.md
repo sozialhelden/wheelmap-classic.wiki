@@ -24,7 +24,7 @@ This is a guide to understand the process of introducing new node types to the w
 
 ## 2. Generate icons zip
 
-- Generate icons zip with the rake task: `bundle exec rake assets:create_zip` _# this is for the mobile users that rely on the icons in the `public/` directory_
+- Generate icons zip with the rake task: `bundle exec rake assets:create_zip` _# this will create the file in the `public/` folder that is referenced by all other devices, e.g. mobile clients
 
 Find more infos [here](https://github.com/sozialhelden/wheelmap/wiki/Add-new-Node-Type-Icons)
 
@@ -44,11 +44,11 @@ translation missing: de.community_support_form.new.form.submit_button
 - After `OK` from product manager fetch the new translations from transifex with: `tx pull`
 - Generate i18n js files with `bundle exec rake i18n:js:export` after importing the new translations
 
-## 5. Update seed file
+## 5. Update seed file (for development)
 
 - Add new node types categories to the seed.rb file.
 
-**Attention: Make sure to empty your database to prevent duplicates before seeding data from `db/seed.rb` file into the database.**
+**Attention: Make sure to empty your _local_ database to prevent duplicates before seeding data from `db/seed.rb` file into the database.**
 
 ## 6. Check into Github
 
@@ -91,8 +91,9 @@ Currently the planet import reader (worker) syncs only the latest changes that h
   --write-xml file=filtered.osm.xml.bz2
   ```
 
-- Import the file by (example):
+- Log into the server, go to current release and get the new file (filtered.osm.xml.bz2) onto the server with `scp`
+- Import the file with a rake task (example):
 
   ```
-  $ bzcat filtered.osm.xml.bz2 | bundle exec rake osm:import
+  $ bzcat filtered.osm.xml.bz2 | RAILS_ENV=staging bundle exec rake osm:import
   ```
