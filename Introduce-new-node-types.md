@@ -78,7 +78,7 @@ Currently the planet import reader (worker) syncs only the latest changes that h
   - http://planet.openstreetmap.org/pbf/planet-latest.osm.pbf
   - https://wiki.openstreetmap.org/wiki/Planet.osm (one file)
 
-- Filter the node types (example):
+- Filter the node types from the planet file and write to a separate file (example):
   ```
   $ osmosis --read-pbf-fast file=planet.pbf workers=<no_of_cpu> \
 
@@ -91,7 +91,7 @@ Currently the planet import reader (worker) syncs only the latest changes that h
   --write-xml file=filtered.osm.xml.bz2
   ```
 
-- Export the filtered result to a separate file and run (example):
+- Import the file by (example):
 
   ```
   $ bzcat filtered.osm.xml.bz2 | bundle exec rake osm:import
