@@ -33,7 +33,7 @@ Find more infos [here](https://github.com/sozialhelden/wheelmap/wiki/Add-new-Nod
 - Add the new keys & values to the resource file `categories.yml`(EN) # this file is needed to start the transifex translation process
 - Add the new keys and values to `fixtures/node_types.yml` for tests
 
-**Note:** Please consider to translate the german files before hand, if possible and if there aren't many words to translate in german, this way you could prevent displaying messages that are shown to the user similar to:
+**Note:** Please consider to translate the german files beforehand, if possible and if there aren't many words to translate in german, this way you could prevent displaying messages that are shown to the user similar to:
 
 ```
 translation missing: de.community_support_form.new.form.submit_button
