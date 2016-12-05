@@ -1,4 +1,7 @@
-This is a guide to easy up the process of introducing new node types to the wheelmap project.
+This is a guide to understand the process of introducing new node types to the wheelmap project, for this we need:
+- node_types categories & tags 
+- translations
+- icons
 
 ## 0. Get infos from Sozialhelden
 
@@ -17,11 +20,11 @@ This is a guide to easy up the process of introducing new node types to the whee
 
 ## I. Add icons
 
-- Add the new icons to the folder `app/assets/images/icons` # a sprite will be generated automatically by compass
+- Add the new icons to the folder `app/assets/images/icons` _# a sprite will be generated automatically by compass which will then be precompiled during the deployment process_
 
 ## 2. Generate icons zip
 
-- Generate icons zip with the rake task: `bundle exec rake assets:create_zip` # this is for the mobile users that rely on the icons in `public/assets`
+- Generate icons zip with the rake task: `bundle exec rake assets:create_zip` _# this is for the mobile users that rely on the icons in the `public/` directory_
 
 Find more infos [here](https://github.com/sozialhelden/wheelmap/wiki/Add-new-Node-Type-Icons)
 
@@ -29,6 +32,12 @@ Find more infos [here](https://github.com/sozialhelden/wheelmap/wiki/Add-new-Nod
 
 - Add the new keys & values to the resource file `categories.yml`(EN) # this file is needed to start the transifex translation process
 - Add the new keys and values to `fixtures/node_types.yml` for tests
+
+**Note:** Please consider to translate the german files before hand, if possible and if there aren't many words to translate in german, this way you could prevent displaying messages that are shown to the user similar to:
+
+```
+translation missing: de.community_support_form.new.form.submit_button
+```
 
 ## 4. Pull & export translations
 
@@ -41,7 +50,11 @@ Find more infos [here](https://github.com/sozialhelden/wheelmap/wiki/Add-new-Nod
 
 **Attention: Make sure to empty your database to prevent duplicates before seeding data from `db/seed.rb` file into the database.**
 
-## 6. Get new node types into the database
+## 6. Check into Github
+
+- push to github to check in node_types, translations and icons
+
+## 7. Get new node types into the database
 
 **If your database is not empty, don't seed from the `seed.rb` file, add the new categories manually to the database instead by running following example in the rails console:**
 
@@ -55,4 +68,31 @@ NodeType.create([
 ####  Example to check if new node types have been created and order:
 `SELECT osm_id, created_at FROM pois WHERE node_type_id IN (SELECT id FROM node_types WHERE DATE(created_at) = '2016-11-29') ORDER BY created_at DESC LIMIT 100;`
 
-### TO BE CONTINUED
+## 8. Manual import of edits from osm to wheelmap database
+
+Currently the planet import reader (worker) syncs only the latest changes that have been made on osm **after** the new node types have been introduced to wheelmap (maybe also a few changes before the introduction). This means you have to import the osm node edits manually to the wheelmap database.
+
+### Following are the steps to consider:
+
+- Download the planet files from: 
+  - http://planet.openstreetmap.org/pbf/planet-latest.osm.pbf
+  - https://wiki.openstreetmap.org/wiki/Planet.osm (one file)
+
+- Filter the node types (example):
+  ```
+  $ osmosis --read-pbf-fast file=planet.pbf workers=<no_of_cpu> \
+
+  --tag-filter reject-relations \
+
+  --tag-filter  reject-ways \
+
+  --tag-filter accept-nodes sport=arena,swim amenity=* leisure=* \
+
+  --write-xml file=filtered.osm.xml.bz2
+  ```
+
+- Export the filtered result to a separate file and run (example):
+
+  ```
+  $ bzcat filtered.osm.xml.bz2 | bundle exec rake osm:import
+  ```
