@@ -6,6 +6,7 @@ Here you will find additional documentation to our [README.md](https://github.co
 
 ### Data Storage & Security
 
+- [Repair broken MySQL tables](https://github.com/sozialhelden/wheelmap/wiki/Repair-broken-MySQL-tables)
 - [WP Backup](https://github.com/sozialhelden/wheelmap/wiki/Backup-Strategie-WordPress-Installationen)
 
 ### General
