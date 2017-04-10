@@ -19,6 +19,10 @@ Here you will find additional documentation to our [README.md](https://github.co
 - [Introduce new node types](https://github.com/sozialhelden/wheelmap/wiki/Introduce-new-node-types)
 - [Upload Images](https://github.com/sozialhelden/wheelmap/wiki/Upload-Images)
 
+### Imports/Exports
+
+- [Premium Providers: Import and Export CSV files](https://github.com/sozialhelden/wheelmap/wiki/Premium-Providers:-Import-and-Export-CSV-files)
+
 ### Regions
 
 - [Import new Regions](https://github.com/sozialhelden/wheelmap/wiki/Import-new-Regions)
