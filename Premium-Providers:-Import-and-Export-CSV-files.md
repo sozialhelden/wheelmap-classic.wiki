@@ -11,3 +11,9 @@
 6. Check validity of final csv file. (Developers)
 7. Import csv data into the wheelmap database via [rake task](https://github.com/sozialhelden/wheelmap/blob/master/lib/tasks/streetspotr.rake). (Developers)
 8. Import Streetspotr photos (provided through image-url) into the wheelmap database & localize them via [rake task](https://github.com/sozialhelden/wheelmap/blob/master/lib/tasks/premium.rake). (Developers)
+
+
+### Useful Links:
+
+- [OSM Import guidelines](https://wiki.openstreetmap.org/wiki/Import/Guidelines)
+- [OSM Forum to discuss imports](https://lists.openstreetmap.org/listinfo/imports)
