@@ -6,20 +6,28 @@
    
    For the CSV import via `streetspotr.rake` the CSV should contain:
  
-    **IDENTIFIER**
-     - row[:refid]
-
-    **STATUS**
+```bash
+     - row[:refid] # DUPLICATE: :refid vs. :attr.Id
+     - row[:title] # DUPLICATE: :title vs. :attr.Name
+     - row[:street] # DUPLICATE: :SpotStreet vs. :attrStreet
+     - row[:housenumber] 
+     - row[:zipcode] # DUPLICATE: SpotZipCode vs. :attr.Postcode
+     - row[:city] # DUPLICATE: :Spotcity vs. :attr.City
+     - row[:country] # :SpotCountry
+     - row[:longitude] # DUPLICATE: :longitude vs. attr.Lon
+     - row[:latitude] # DUPLICATE: :latitude vs. attr.Lat
+     - row[:type] # :attr.Type
+     - row[:category] # :attr.Category
      - row[:step]
      - row[:toilet]
      - row[:indoor]
-
-    **PHOTO**
      - row[:photo_url]
-     - row[:photo_caption]
-
-    **CATEGORIZATION**
-     - row[:category]
+       - should be protocol `https`
+     - row[:photo_caption] 
+       - should be no longer than 255 varchar
+       - emojis will be converted to ascii and not imported into the mysql2 database (to prevent mysql2 insert value encoding error)
+     - row[:comment] # description vs. comment/feedback
+```
 
 1. Create a Github ticket for the csv export according to the requirements. (Sozialhelden)
 2. Export wheelmap data to a csv file via [rake task](https://github.com/sozialhelden/wheelmap/blob/master/lib/tasks/export.rake) and send file to Sozialhelden. (Developers)
