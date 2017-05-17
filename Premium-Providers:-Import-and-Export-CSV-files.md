@@ -7,25 +7,31 @@
    For the CSV import via `streetspotr.rake` the CSV should contain:
  
 ```ruby
-     - row[:refid] # DUPLICATE: :refid vs. :attr.Id
-     - row[:title] # DUPLICATE: :title vs. :attr.Name
-     - row[:street] # DUPLICATE: :SpotStreet vs. :attrStreet
-     - row[:housenumber] 
-     - row[:zipcode] # DUPLICATE: SpotZipCode vs. :attr.Postcode
-     - row[:city] # DUPLICATE: :Spotcity vs. :attr.City
-     - row[:country] # :SpotCountry
-     - row[:longitude] # DUPLICATE: :longitude vs. attr.Lon
-     - row[:latitude] # DUPLICATE: :latitude vs. attr.Lat
-     - row[:type] # :attr.Type
-     - row[:category] # :attr.Category
-     - row[:step]
-     - row[:toilet]
-     - row[:indoor]
-     - row[:photo_url]
+
+     # Following columns are mandatory for the import rake task:
+
+     - row[:refid] # this column is necessary to compare with the unique identifier `row[:osm_id]`
+     - row[:step] # => this column is necessary to evaluate wheelchair_stati
+     - row[:toilet] # => this column is necessary to evaluate wheelchair_toilet_stati
+     - row[:indoor] # => this column is necessary to evaluate wheelchair_toilet_stati
+     - row[:photo_url] # => this column is necessary to fetch from external streetspotr url and assign it to `.photo_url`
        - should be protocol `https`
-     - row[:photo_caption] 
-       - should be no longer than 255 varchar
-       - emojis will be converted to ascii and not imported into the mysql2 database (to prevent mysql2 insert value encoding error)
+     - row[:photo_caption] # => this column is necessary for a photo description
+       - data-type: string # => text longer than 255 varchar will be truncated
+       - emojis (4byte chars) removed before import into the mysql2 database (to prevent mysql2 insert value encoding error)
+     
+     # Following columns are additional infos:
+
+     - row[:title] # DUPLICATE: :title vs. :attr.Name (from sozialhelden)
+     - row[:street] # DUPLICATE: :SpotStreet vs. :attrStreet (from sozialhelden)
+     - row[:housenumber] 
+     - row[:zipcode] # DUPLICATE: SpotZipCode vs. :attr.Postcode (from sozialhelden)
+     - row[:city] # DUPLICATE: :Spotcity vs. :attr.City (from sozialhelden)
+     - row[:country] 
+     - row[:longitude] # DUPLICATE: :longitude vs. attr.Lon (from sozialhelden)
+     - row[:latitude] # DUPLICATE: :latitude vs. attr.Lat (from sozialhelden)
+     - row[:type] # :attr.Type (from sozialhelden) => needs further clarifaction
+     - row[:category] # :attr.Category (from sozialhelden) => needs further clarifaction
      - row[:comment] # description vs. comment/feedback
 ```
 
@@ -46,17 +52,17 @@
 - use all downcase
 - use underscore for more than 1 word
 - use `ue` instead of `ü` for umlauts beyond strings and text
-- use `encoding: 'UTF-8'` (as default) or `str.force_encoding('UTF-8') if you run into transcoding issues
+- use `encoding: 'UTF-8'` (as default) or `str.force_encoding('UTF-8')` if you run into transcoding issues
 
 e.g. `row[:huerdenlos_link]` instead of `row[:Huerdenlos-Link]` or `row[:HuerdenlosLink]`.
 
-The CSV from Heidelberg Huerdenlos should contain following columns for the import rake task via `huerdenlos.rake`:
+The CSV from Heidelberg Hürdenlos should contain following columns for the import rake task via `huerdenlos.rake`:
 
 ```ruby
 - row[:osm_id] # => each record of the CSV must have an osm_id as a unique identifier, otherwise it will skip to the next record until it finds an `osm_id` to compare if the `poi_id` exists in the database
-- row[:aa_ampel] # => this column is necessary to assign its value ('Gruen' => 'yes', 'Gelb' => 'limited, 'Rot'=> 'no') to `provided_poi.wheelchair`
+- row[:aa_ampel] # => this column is necessary to assign its value ('Grün' => 'yes', 'Gelb' => 'limited, 'Rot'=> 'no') to `provided_poi.wheelchair`
 - row[:aa_direktlink] # => this column is necessary to assign its value (deeplink) to `provided_poi.url`
-- row[:huerdenlos_toilet] # => needs clarifications because wheelmap allows only `yes`, `no` & `unknown` for the `wheelchair_toilet`status while Heidelberg Huerdenlos uses `VBF` = `Voll barrierefrei`, `TBF`=> `Teilweise barrierefrei` & `NBF` => `Nicht barrierefrei` & `''` => `Unknown`.
+- row[:huerdenlos_toilet] # => needs clarifications because wheelmap allows only `yes`, `no` & `unknown` for the `wheelchair_toilet` status while Heidelberg Hürdenlos uses `VBF` = `Voll barrierefrei`, `TBF`=> `Teilweise barrierefrei` & `NBF` => `Nicht barrierefrei` & `''` => `Unknown`.
 ```
 
 ### Useful Links:
