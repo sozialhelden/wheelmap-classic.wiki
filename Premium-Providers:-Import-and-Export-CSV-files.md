@@ -1,12 +1,12 @@
 ## General work flow
 
-### Streetspotr
+### 1. Streetspotr
 
 0. Discuss and organize with Streetspotr the requirements (e.g. columns, formats). (Sozialhelden)
    
    For the CSV import via `streetspotr.rake` the CSV should contain:
  
-```bash
+```ruby
      - row[:refid] # DUPLICATE: :refid vs. :attr.Id
      - row[:title] # DUPLICATE: :title vs. :attr.Name
      - row[:street] # DUPLICATE: :SpotStreet vs. :attrStreet
@@ -39,14 +39,25 @@
 8. Import Streetspotr photos (provided through image-url) into the wheelmap database & localize them via [rake task](https://github.com/sozialhelden/wheelmap/blob/master/lib/tasks/poilocator.rake). (Developers)
 
 
-### Heidelberg Huerdenlos
+### 2. Heidelberg Hürdenlos
 
-The CSV from Heidelberg Huerdenlos should contain following columns in order to fetch data via `huerdenlos.rake`:
+**In order to fetch valid data from the CSV headers, make sure to:**
 
-- `row[:osm_id]` => each record of the CSV must have an osm_id as a unique identifier, otherwise it will skip to the next record until it finds an `osm_id` to compare it with the `poi_id` in the database
-- `row[:aa_ampel]` => this column is necessary to assign its value to `provided_poi.wheelchair`
-- `row[:aa_direktlink]` => this column is necessary to assign its value (deeplink) to `provided_poi.url`
+- use all downcase
+- use underscore for more than 1 word
+- use `ue` instead of `ü` for umlauts beyond strings and text
+- use `encoding: 'UTF-8'` (as default) or `str.force_encoding('UTF-8') if you run into transcoding issues
 
+e.g. `row[:huerdenlos_link]` instead of `row[:Huerdenlos-Link]` or `row[:HuerdenlosLink]`.
+
+The CSV from Heidelberg Huerdenlos should contain following columns for the import rake task via `huerdenlos.rake`:
+
+```ruby
+- row[:osm_id] # => each record of the CSV must have an osm_id as a unique identifier, otherwise it will skip to the next record until it finds an `osm_id` to compare if the `poi_id` exists in the database
+- row[:aa_ampel] # => this column is necessary to assign its value ('Gruen' => 'yes', 'Gelb' => 'limited, 'Rot'=> 'no') to `provided_poi.wheelchair`
+- row[:aa_direktlink] # => this column is necessary to assign its value (deeplink) to `provided_poi.url`
+- row[:huerdenlos_toilet] # => needs clarifications because wheelmap allows only `yes`, `no` & `unknown` for the `wheelchair_toilet`status while Heidelberg Huerdenlos uses `VBF` = `Voll barrierefrei`, `TBF`=> `Teilweise barrierefrei` & `NBF` => `Nicht barrierefrei` & `''` => `Unknown`.
+```
 
 ### Useful Links:
 
