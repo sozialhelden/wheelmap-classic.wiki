@@ -39,6 +39,15 @@
 8. Import Streetspotr photos (provided through image-url) into the wheelmap database & localize them via [rake task](https://github.com/sozialhelden/wheelmap/blob/master/lib/tasks/poilocator.rake). (Developers)
 
 
+### Heidelberg Huerdenlos
+
+The CSV from Heidelberg Huerdenlos should contain following columns in order to fetch data:
+
+- `row[:osm_id]` => each record of the CSV must have an osm_id as a unique identifier, otherwise it will skip to the next record until it finds an `osm_id` to compare it with the `poi_id` in the database
+- `row[:aa_ampel]` => this column is necessary to assign its value to `provided_poi.wheelchair`
+- `row[:aa_direktlink]` => this column is necessary to assign its value (deeplink) to `provided_poi.url`
+
+
 ### Useful Links:
 
 - [OSM Import guidelines](https://wiki.openstreetmap.org/wiki/Import/Guidelines)
