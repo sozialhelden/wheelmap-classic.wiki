@@ -41,7 +41,7 @@
 
 ### Heidelberg Huerdenlos
 
-The CSV from Heidelberg Huerdenlos should contain following columns in order to fetch data:
+The CSV from Heidelberg Huerdenlos should contain following columns in order to fetch data via `huerdenlos.rake`:
 
 - `row[:osm_id]` => each record of the CSV must have an osm_id as a unique identifier, otherwise it will skip to the next record until it finds an `osm_id` to compare it with the `poi_id` in the database
 - `row[:aa_ampel]` => this column is necessary to assign its value to `provided_poi.wheelchair`
