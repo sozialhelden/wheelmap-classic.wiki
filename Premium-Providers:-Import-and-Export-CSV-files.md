@@ -2,10 +2,10 @@
 
 ### Developers
 
-** Prerequisites:**
+**Prerequisites:**
 
-- Language specific characters (e.g. kanji) will not be supported and imported (agreed with Holger, 2017-05-18)
-- Strings with 4byte characters, e.g. Emojis,  will be truncated before mysql db insert actions
+- Language specific characters (e.g. kanji) will **not** be supported and imported into the DB (agreed with Holger, 2017-05-18)
+- Strings with 4byte characters, e.g. Emojis,  will be **truncated** before mysql db insert actions
 
 **Development ENV:**
 
