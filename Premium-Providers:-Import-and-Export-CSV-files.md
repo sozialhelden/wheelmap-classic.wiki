@@ -79,9 +79,15 @@ The CSV from Heidelberg Hürdenlos should contain following columns for the impo
 
 ```ruby
 - row[:osm_id] # => each record of the CSV must have an osm_id as a unique identifier, otherwise it will skip to the next record until it finds an `osm_id` to compare if the `poi_id` exists in the database
-- row[:aa_ampel] # => this column is necessary to assign its value ('Grün' => 'yes', 'Gelb' => 'limited, 'Rot'=> 'no') to `provided_poi.wheelchair`
-- row[:aa_direktlink] # => this column is necessary to assign its value (deeplink) to `provided_poi.url`
-- row[:huerdenlos_toilet] # => needs clarifications because wheelmap allows only `yes`, `no` & `unknown` for the `wheelchair_toilet` status while Heidelberg Hürdenlos uses `VBF` = `Voll barrierefrei`, `TBF`=> `Teilweise barrierefrei` & `NBF` => `Nicht barrierefrei` & `''` => `Unknown`.
+- row[:wheelchair] # :aa_ampel # => this column is necessary to assign its value ('Grün' => 'yes', 'Gelb' => 'limited, 'Rot'=> 'no') to `provided_poi.wheelchair`
+- row[:ref_url] # :aa_direktlink # => this column is necessary to assign its value (deeplink) to `provided_poi.url`
+- row[:wheelchair_toilet] # :huerdenlos_toilette # =>
+  # Conditions:
+  - If (Hürdenlos Toilette=VBF) --> toilets:wheelchair=yes
+  - If (Hürdenlos Toilette=NBF) --> toilets:wheelchair=no
+  - If (Hürdenlos Toilette=TBF && Wheelmap=grün) --> toilets:wheelchair=yes (reason: I checked some and they seem to be much stricter than we are)
+  - If (Hürdenlos Toilette=TBF & Wheelmap=Rot) --> toilets:wheelchair=no
+  - If (Hürdenlos Toilette=TBF & Wheelmap=Gelb) --> ignore toilets:wheelchair
 ```
 
 ### Useful Links:
