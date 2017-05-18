@@ -1,5 +1,24 @@
 ## General work flow
 
+### Developers
+
+**Development ENV:**
+
+1. Check the validity of each CSV and modify the columns accordingly
+2. Check import rake task `streetspotr:check` (example) before executing the import rake task
+3. Execute the rake task, e.g. with `RAILS_ENV=development/staging/production bundle exec rake import:from_heidelberg_huerdenlos FILE="file_name"` via `huerdenlos.rake`
+
+**Staging ENV:**
+
+4. Deploy to staging and log into the staging server
+5. Execute the `streetspotr:check` (example) rake task before import
+6. Execute the `streetspotr:import` (example) rake task
+7. Localize the provided pois via `RAILS_ENV=staging bundle exec rake poi:locate`
+8. Execute the rake task `RAILS_ENV=staging bundle exec rake premium:upload PROVIDER=<file_name>` (This task needs to be done manually and is to display the map bubble 'streetspotr says: This place is fully wheelchair accessible.') on each provided poi (node) of a premium provider.
+
+
+----
+
 ### 1. Streetspotr
 
 0. Discuss and organize with Streetspotr the requirements (e.g. columns, formats). (Sozialhelden)
