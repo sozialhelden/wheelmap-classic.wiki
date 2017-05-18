@@ -73,7 +73,7 @@
 - use `ue` instead of `ü` for umlauts beyond strings and text
 - use `encoding: 'UTF-8'` (as default) or `str.force_encoding('UTF-8')` if you run into transcoding issues
 
-e.g. `row[:huerdenlos_link]` instead of `row[:Huerdenlos-Link]` or `row[:HuerdenlosLink]`.
+e.g. `row[:ref_url]` instead of `row[:refURL]` or `row[:ref-url]`.
 
 The CSV from Heidelberg Hürdenlos should contain following columns for the import rake task via `huerdenlos.rake`:
 
