@@ -34,29 +34,14 @@
 
      # Following columns are mandatory for the import rake task:
 
-     - row[:refid] # this column is necessary to compare with the unique identifier `row[:osm_id]`
-     - row[:step] # => this column is necessary to evaluate wheelchair_stati
-     - row[:toilet] # => this column is necessary to evaluate wheelchair_toilet_stati
-     - row[:indoor] # => this column is necessary to evaluate wheelchair_toilet_stati
+     - row[:osm_id] # (attr.Id) # this column is necessary to have a unique identifier
      - row[:photo_url] # => this column is necessary to fetch from external streetspotr url and assign it to `.photo_url`
-       - should be protocol `https`
-     - row[:photo_caption] # => this column is necessary for a photo description
-       - data-type: string # => text longer than 255 varchar will be truncated
-       - emojis (4byte chars) removed before import into the mysql2 database (to prevent mysql2 insert value encoding error)
-     
-     # Following columns are additional infos:
+         - should be protocol `https`
 
-     - row[:title] # DUPLICATE: :title vs. :attr.Name (from sozialhelden)
-     - row[:street] # DUPLICATE: :SpotStreet vs. :attrStreet (from sozialhelden)
-     - row[:housenumber] 
-     - row[:zipcode] # DUPLICATE: SpotZipCode vs. :attr.Postcode (from sozialhelden)
-     - row[:city] # DUPLICATE: :Spotcity vs. :attr.City (from sozialhelden)
-     - row[:country] 
-     - row[:longitude] # DUPLICATE: :longitude vs. attr.Lon (from sozialhelden)
-     - row[:latitude] # DUPLICATE: :latitude vs. attr.Lat (from sozialhelden)
-     - row[:type] # :attr.Type (from sozialhelden) => needs further clarifaction
-     - row[:category] # :attr.Category (from sozialhelden) => needs further clarifaction
-     - row[:comment] # description vs. comment/feedback
+     # Additional criteria:
+
+       - data-type: string # => text longer than 255 varchar will be truncated
+       - emojis (4byte chars) will be removed before import into the mysql2 database (to prevent mysql2 insert value encoding error)
 ```
 
 1. Create a Github ticket for the csv export according to the requirements. (Sozialhelden)
@@ -68,32 +53,6 @@
 7. Import csv data into the wheelmap database via [rake task](https://github.com/sozialhelden/wheelmap/blob/master/lib/tasks/streetspotr.rake). (Developers)
 8. Import Streetspotr photos (provided through image-url) into the wheelmap database & localize them via [rake task](https://github.com/sozialhelden/wheelmap/blob/master/lib/tasks/poilocator.rake). (Developers)
 
-
-### 2. Heidelberg Hürdenlos
-
-**In order to fetch valid data from the CSV headers, make sure to:**
-
-- use all downcase
-- use underscore for more than 1 word
-- use `ue` instead of `ü` for umlauts beyond strings and text
-- use `encoding: 'UTF-8'` (as default) or `str.force_encoding('UTF-8')` if you run into transcoding issues
-
-e.g. `row[:ref_url]` instead of `row[:refURL]` or `row[:ref-url]`.
-
-The CSV from Heidelberg Hürdenlos should contain following columns for the import rake task via `huerdenlos.rake`:
-
-```ruby
-- row[:osm_id] # => each record of the CSV must have an osm_id as a unique identifier, otherwise it will skip to the next record until it finds an `osm_id` to compare if the `poi_id` exists in the database
-- row[:wheelchair] # :aa_ampel # => this column is necessary to assign its value ('Grün' => 'yes', 'Gelb' => 'limited, 'Rot'=> 'no') to `provided_poi.wheelchair`
-- row[:ref_url] # :aa_direktlink # => this column is necessary to assign its value (deeplink) to `provided_poi.url`
-- row[:wheelchair_toilet] # :huerdenlos_toilette # =>
-  # Conditions:
-  - If (Hürdenlos Toilette=VBF) --> toilets:wheelchair=yes
-  - If (Hürdenlos Toilette=NBF) --> toilets:wheelchair=no
-  - If (Hürdenlos Toilette=TBF && Wheelmap=grün) --> toilets:wheelchair=yes (reason: I checked some and they seem to be much stricter than we are)
-  - If (Hürdenlos Toilette=TBF & Wheelmap=Rot) --> toilets:wheelchair=no
-  - If (Hürdenlos Toilette=TBF & Wheelmap=Gelb) --> ignore toilets:wheelchair
-```
 
 ### Useful Links:
 
