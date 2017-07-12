@@ -10,8 +10,7 @@
 **Development ENV:**
 
 1. Check the validity of each CSV and modify the columns accordingly
-2. Check import rake task `streetspotr:check` (example) before executing the import rake task
-3. Execute the rake task, e.g. with `RAILS_ENV=development/staging/production bundle exec rake import:from_heidelberg_huerdenlos FILE="file_name"` via `huerdenlos.rake`
+2. Use e.g. `bundle exec rake streetspotr:check file="filename.csv"` to do a dry-run or `bundle exec rake streetspotr:import file="filename.csv"` to import data
 
 **Staging ENV:**
 
@@ -30,7 +29,7 @@
    
    For the CSV import via `streetspotr.rake` the CSV should contain:
  
-```ruby
+```shell
 
      # Following columns are mandatory for the import rake task:
 
@@ -42,6 +41,10 @@
 
        - data-type: string # => text longer than 255 varchar will be truncated
        - emojis (4byte chars) will be removed before import into the mysql2 database (to prevent mysql2 insert value encoding error)
+
+     # EXIF data
+       
+       - csv must contain EXIF date_time that is supported by the DateTime parser, for more infos please follow this thread: 'ArgumentError: argument out of range' – https://github.com/sozialhelden/wheelmap/issues/633
 ```
 
 1. Create a Github ticket for the csv export according to the requirements. (Sozialhelden)
