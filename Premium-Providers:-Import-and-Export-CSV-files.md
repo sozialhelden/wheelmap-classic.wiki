@@ -10,7 +10,7 @@
 **Development ENV:**
 
 1. Check the validity of each CSV and modify the columns accordingly
-2. Use e.g. `bundle exec rake streetspotr:check file="filename.csv"` to do a dry-run or `bundle exec rake streetspotr:import file="filename.csv"` to import data
+2. Use e.g. `bundle exec rake streetspotr:check file="filename.csv"` to do a dry-run or `bundle exec rake streetspotr:import file="filename.csv"` to import data (make sure to start the rake task from the root of the project directory)
 
 **Staging ENV:**
 
