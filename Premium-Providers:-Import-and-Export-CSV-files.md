@@ -10,15 +10,19 @@
 **Development ENV:**
 
 1. Check the validity of each CSV and modify the columns accordingly
-2. Use e.g. `bundle exec rake streetspotr:check file="filename.csv"` to do a dry-run or `bundle exec rake streetspotr:import file="filename.csv"` to import data (make sure to start the rake task from the root of the project directory)
+2. Make sure to be in the root of the project directory before starting the rake task
+3. For Streetspotr use the [`streetspotr.rake`](https://github.com/sozialhelden/wheelmap/blob/master/lib/tasks/streetspotr.rake) task with `bundle exec rake streetspotr:check file="path-to-filename.csv"` to do a dry-run or `bundle exec rake streetspotr:import file="path-to-filename.csv"` to import data
 
-**Staging ENV:**
+**Staging/Production ENV:**
 
-4. Deploy to staging and log into the staging server
-5. Execute the `streetspotr:check` (example) rake task before import
-6. Execute the `streetspotr:import` (example) rake task
-7. Localize the provided pois via `RAILS_ENV=staging bundle exec rake poi:locate`
-8. Execute the rake task `RAILS_ENV=staging bundle exec rake premium:upload PROVIDER=<file_name>` (This task needs to be done manually and is to display the map bubble 'streetspotr says: This place is fully wheelchair accessible.') on each provided poi (node) of a premium provider.
+4. SSH into the staging/production server
+5. Go to the project root of the current release on staging/production 
+6. Test the import with a the dry-run via `RAILS_ENV=staging/production bundle exec rake streetspotr:check file="path-to-filename.csv"`
+7. Execute the import with `RAILS_ENV=staging/production bundle exec rake streetspotr:import file="path-to-filename.csv"`
+8. Localize the provided pois via `RAILS_ENV=staging/production bundle exec rake poi:locate`
+
+~~9. Execute the rake task `RAILS_ENV=staging bundle exec rake premium:upload PROVIDER=<file_name>` (This task needs to be done manually and is to display the map bubble 'streetspotr says: This place is fully wheelchair accessible.') on each provided poi (node) of a premium provider.~~ 
+TASK DEPRECATED! Premium providers map bubble will be moved to [accessibility.cloud](https://www.accessibility.cloud/) in the future.
 
 
 ----
