@@ -19,7 +19,9 @@ It is also a guide for all Sozialhelden on how to get translations done.
   - Product manager edits the resource files (EN) directly in the editor (e.g. via www.atom.io or www.sublimetext.com) and either sends them to the developers or uploads them to a Github issue
   - The developers review the updated keys and translations of the resource files (EN) and confirm they are technically okay
 2. The updated resource files are to be uploaded to Transifex by the product manager
-2. Volunteers translate files on http://www.transifex.com/sozialhelden/wheelmap-website/
+2. Volunteers translate files on transifex:
+   - http://www.transifex.com/sozialhelden/wheelmap-website/
+   - http://www.transifex.com/sozialhelden/wheelmap-react-frontend/
 3. The product manager ensures the translations are done and comments on the issue as soon as this happened
 4. After the notification that the translations are done the developer creates the new feature with the given new strings (pulled from transifex).
    - In case new strings come up, this is discussed in the comments section of the issue directly. 
@@ -46,4 +48,3 @@ It is also a guide for all Sozialhelden on how to get translations done.
 9. developer implements strings into app and deploys new beta version
 10. Sozialhelden test the new beta and give green light to developers
 11. developers deploys app live
-
