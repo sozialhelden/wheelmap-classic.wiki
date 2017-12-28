@@ -29,6 +29,11 @@ It is also a guide for all Sozialhelden on how to get translations done.
 6. PM gives ok
 7. developer deploys live.
 
+## Step by Step Guide Wordpress site
+At least [news.wheelmap.org](http://news.wheelmap.org) is a WP site. Wheelmap is a Ruby Webapp "merged" in the WP site.
+
+**TODO**: Explain how to translate this part of Wheelmap.
+
 ## Step by Step Guide mobile Apps
 1. Product Manager describes new feature for developer
    - with new text in English (verified by native speaker)
