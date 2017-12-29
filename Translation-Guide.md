@@ -5,6 +5,12 @@ Wheelmap has many apps and many languages. This document shall help any develope
 
 It is also a guide for all Sozialhelden on how to get translations done.
 
+## Nearby places
+Wheelmap use data from the API of [Accessibility Cloud](https://github.com/sozialhelden/accessibility-cloud).
+Theses data are translated from Transifex:
+   - http://www.transifex.com/sozialhelden/accessibility-cloud/
+
+
 ## Step by Step Guide Webapp
 1. Product manager describes a new feature or change as github issue. 
   - S/he amends all required text to this issue.
