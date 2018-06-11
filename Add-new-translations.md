@@ -1,5 +1,7 @@
 We use the [transifex](https://www.transifex.com/) client to get the latest translations. `Resources` are the files that are uploaded on transifex and need to be translated into other languages, at the moment they are: `wheelmap.yml`, `relaunch.yml` , `categories.yml` , `ember.yml` and `authentication.yml`. Wheelmap is available in 22 languages, english is the source language on which 21 other available locales rely on for translations, they can be found in [locales](https://github.com/sozialhelden/wheelmap/tree/master/config/locales).
 
+**Note** transifex might require `python3` (and `pip3`) as well as a newer version of `urllib3`. Run `pip install urllib3 --upgrade` if you have issues with the command.
+
 ### First install pip:
 
 via easy_install:
